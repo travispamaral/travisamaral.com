@@ -1,6 +1,9 @@
 import nbDash from './assets/shots/nb-dash.webp';
 import nbInvoice from './assets/shots/nb-invoice.webp';
 import nbList from './assets/shots/nb-list.webp';
+import sbCreate from './assets/shots/sb-create.webp';
+import sbMain from './assets/shots/sb-main.webp';
+import sbRunning from './assets/shots/sb-running.webp';
 import shopCart from './assets/shots/shop-cart.webp';
 import shopFeed from './assets/shots/shop-feed.webp';
 import shopOrders from './assets/shots/shop-orders.webp';
@@ -70,10 +73,16 @@ export const BUILDS: Build[] = [
   {
     name: 'SimBar',
     line: 'iOS simulators in the menu bar',
-    pills: ['macOS', 'Swift'],
+    pills: ['macOS', 'SwiftUI', 'Open source'],
     story:
-      'A native Swift app that keeps your iOS simulators one click away in the macOS menu bar. Boot the one you need, then bulk clean the pile you forgot about.',
-    alt: 'Illustration of a menu bar dropdown listing iPhone and iPad simulators, one of them booted',
+      'A native, open source menu bar app that shows which iOS simulators are running and how much disk space they are eating. Boot, focus, clone or bulk delete them without digging through Xcode.',
+    alt: 'Illustration of a dark menu bar panel listing iOS simulators, with two of them live',
+    link: { href: 'https://github.com/travispamaral/SimBar', text: 'View on GitHub' },
+    shots: [
+      { src: sbMain, alt: 'The SimBar panel, with totals for running simulators and disk space above a list grouped by iOS version' },
+      { src: sbRunning, alt: 'A closer look at SimBar, with two live simulators and a Shutdown All button' },
+      { src: sbCreate, alt: 'The SimBar panel for creating a new simulator, with name, device and runtime' },
+    ],
   },
   {
     name: 'Nextbooks',
