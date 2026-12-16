@@ -1,8 +1,10 @@
 {
-  "crons": [
-    {
-      "path": "/api/scrape",
-      "schedule": "0 10 * * *"
-    }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/:page(about|projects|work|uses)", "destination": "/", "permanent": false }
   ]
 }
