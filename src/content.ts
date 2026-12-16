@@ -1,3 +1,5 @@
+import hdEditor from './assets/shots/hd-editor.webp';
+import hdHub from './assets/shots/hd-hub.webp';
 import nbDash from './assets/shots/nb-dash.webp';
 import nbInvoice from './assets/shots/nb-invoice.webp';
 import nbList from './assets/shots/nb-list.webp';
@@ -98,11 +100,16 @@ export const BUILDS: Build[] = [
     ],
   },
   {
-    name: 'Desk Deck',
+    name: 'Hub Deck',
     line: 'A Nest Hub turned stream deck',
-    pills: ['Google Nest Hub', 'Touch'],
+    pills: ['Google Nest Hub', 'macOS', 'Open source'],
     story:
-      'I hacked a Google Nest Hub into a custom touch stream deck. It wakes up when my desk monitor connects, so it is ready when I sit down.',
+      'A Google Nest Hub turned into a touch stream deck for my Mac, with live tiles for mic, volume and battery plus one-tap apps and links. I arrange the squares in a drag-and-drop editor, and it only wakes up when my desk monitor is connected.',
     alt: 'Illustration of a smart display on a desk showing eight colorful touch buttons',
+    link: { href: 'https://github.com/travispamaral/hub-deck', text: 'View on GitHub' },
+    shots: [
+      { src: hdHub, alt: 'Hub Deck on a Nest Hub, with a grid of live info tiles, app buttons and shortcuts' },
+      { src: hdEditor, alt: 'The Hub Deck editor, with a list of actions beside a preview of the touch grid' },
+    ],
   },
 ];
