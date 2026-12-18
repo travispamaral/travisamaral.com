@@ -87,7 +87,7 @@ export function OnRotation() {
           </li>
         ))}
       </ol>
-      <p className="cred">Previews provided courtesy of iTunes</p>
+      <p className="cred">Previews via Apple Music</p>
     </div>
   );
 }

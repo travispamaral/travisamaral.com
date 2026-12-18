@@ -1,11 +1,11 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode, type FormEvent } from 'react';
 import mocks from './assets/mocks.svg?raw';
 import camping from './assets/photos/camping.webp';
 import desk from './assets/photos/desk.webp';
 import family from './assets/photos/family.webp';
 import portrait from './assets/photos/portrait.webp';
 import trailer from './assets/photos/trailer.webp';
-import { BUILDS, EMAIL, GITHUB, LINKEDIN } from './content';
+import { BUILDS, GITHUB, LINKEDIN } from './content';
 import { Hero } from './Hero';
 import { OnRotation } from './OnRotation';
 import { ProjectDialog } from './ProjectDialog';
@@ -30,8 +30,8 @@ const Swap = ({ now, then }: { now: string; then: string }) => (
 const DETAILS = [
   ['Location', 'Monterey, CA'],
   ['Day Job', 'Senior Engineer @ Shopify'],
-  ['Off the Clock', 'Drums since age 10, Camping Trailer, Woodworking'],
-  ['Fuel', 'Coffee with milk & sugar'],
+  ['Off the Clock', 'Drums since age 10, camping, dad life, hanging with friends'],
+  ['Fuel', 'Latte - Cat and Cloud Coffee'],
   ['Rule of Thumb', 'CSS > JS, leave it cleaner than you found it'],
 ];
 
@@ -44,10 +44,10 @@ const JOBS: { years: string; from: number; to?: number; company: ReactNode; role
 ];
 
 const PHOTOS = [
-  { src: desk, alt: "Travis's desk, with a big monitor, a small keyboard and a colorful desk mat", caption: 'The desk' },
-  { src: trailer, alt: 'A white pickup towing a travel trailer down a neighborhood street', caption: 'The trailer' },
-  { src: camping, alt: 'The trailer parked at a campsite under tall redwoods', caption: 'Camping' },
-  { src: family, alt: 'Travis and his wife smiling on a front porch', caption: 'The family' },
+  { src: desk, alt: "Travis's desk, with a big monitor, a small keyboard and a colorful desk mat", caption: 'The desk', pos: '50% 55%' },
+  { src: trailer, alt: 'A white pickup towing a travel trailer down a neighborhood street', caption: 'The trailer', pos: '78% 55%' },
+  { src: camping, alt: 'The trailer parked at a campsite under tall redwoods', caption: 'Camping', pos: '40% 50%' },
+  { src: family, alt: 'Travis and his wife smiling on a front porch', caption: 'The family', pos: '50% 32%' },
 ];
 
 export function App() {
@@ -57,13 +57,7 @@ export function App() {
   const [run, setRun] = useState(1);
   const [wipe, setWipe] = useState(0);
   const [project, setProject] = useState<number | null>(null);
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 1800);
-    return () => clearTimeout(t);
-  }, [copied]);
+  const [note, setNote] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   const replay = () => {
     setRun((n) => n + 1);
@@ -75,9 +69,21 @@ export function App() {
     setWipe((n) => n + 1);
     replay();
   };
-  const copy = () => navigator.clipboard.writeText(EMAIL).then(() => setCopied(true), () => {
-    window.location.href = `mailto:${EMAIL}`;
-  });
+  const send = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    data.append('access_key', import.meta.env.NEXT_PUBLIC_FORM_ACCESS_KEY ?? '');
+    data.append('from_name', 'Website Submission');
+    data.append('subject', 'New Submission from travisamaral.com');
+    setNote('sending');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+      const json = await res.json();
+      setNote(json.success ? 'sent' : 'error');
+    } catch {
+      setNote('error');
+    }
+  };
 
   return (
     <div className={`ta ${modern ? 'y26' : 'y06'}`} style={{ '--accent': accent, '--r': round ? '10px' : '0px' } as CSSProperties}>
@@ -90,7 +96,7 @@ export function App() {
           <button type="button" aria-pressed={!modern} onClick={() => setModern(false)}>2006</button>
         </div>
         <nav aria-label="Contact">
-          <a href={`mailto:${EMAIL}`}>Email</a><Out href={GITHUB}>GitHub</Out><Out href={LINKEDIN}>LinkedIn</Out>
+          <a href="#note">Email</a><Out href={GITHUB}>GitHub</Out><Out href={LINKEDIN}>LinkedIn</Out>
         </nav>
       </header>
 
@@ -101,7 +107,7 @@ export function App() {
 
           <section className="me" aria-label="Portrait">
             <img className="slot" src={portrait} alt="Travis smiling in a blue t-shirt" style={{ width: '100%', aspectRatio: '4 / 5' }} />
-            <span className="stk y o26">Two decades of view source</span>
+            <span className="stk y o26">Writing CSS since the 2000s</span>
             <div className="say06 o6">
               <span className="on6"><i />Online Now!</span><span><b>Mood:</b> building</span><span>"CSS &gt; JS"</span>
               <span><b>Last updated:</b><br />{`${month}/${day}/${year}`}</span>
@@ -111,8 +117,7 @@ export function App() {
           <section className="box o6">
             <h2>Contacting Travis</h2>
             <div className="ct">
-              <a href={`mailto:${EMAIL}`}><Icon><path d="M1.5 3.5h13v9h-13zM1.5 4l6.5 5 6.5-5" /></Icon>Send Message</a>
-              <button type="button" onClick={copy}><Icon><path d="M5.5 5.5h8v8h-8zM10 3H2.500v7.500" /></Icon>{copied ? 'Copied!' : 'Copy Email'}</button>
+              <a href="#note"><Icon><path d="M1.5 3.5h13v9h-13zM1.5 4l6.5 5 6.5-5" /></Icon>Send Message</a>
               <Out href={GITHUB}><Icon><path d="M5.5 4L1.500 8l4 4M10.500 4l4 4-4 4" /></Icon>View GitHub</Out>
               <Out href={LINKEDIN}><Icon><circle cx="8" cy="5" r="3" /><path d="M2 14.500c0-7 12-7 12 0" /></Icon>Add to LinkedIn</Out>
             </div>
@@ -154,7 +159,6 @@ export function App() {
               <p>By day I work on the Shop app at Shopify. After hours I ship small apps of my own.</p>
               <p>Away from the screen it's drums, sawdust and camping with my family.</p>
             </div>
-            <div className="jump o26"><a href="#builds">See what I've built</a><a href="#note">Leave a note</a></div>
           </section>
 
           <section className="bd box" id="builds" aria-labelledby="h-bd">
@@ -177,7 +181,7 @@ export function App() {
             <div className="strip4">
               {PHOTOS.map((p) => (
                 <div key={p.caption}>
-                  <img className="slot" src={p.src} alt={p.alt} loading="lazy" style={{ width: '100%', height: 340 }} />
+                  <img className="slot" src={p.src} alt={p.alt} loading="lazy" style={{ width: '100%', height: 340, objectPosition: p.pos }} />
                   <p className="cap">{p.caption}</p>
                 </div>
               ))}
@@ -187,14 +191,24 @@ export function App() {
           <section className="note box" id="note" aria-labelledby="h-note">
             <h2 id="h-note">Leave <span className="o6">Travis </span>a note</h2>
             <div className="in">
-              <p>Got a project, a question, or a favorite old MySpace layout? I'd like to hear about it.</p>
-              <div className="mailrow">
-                <a className="mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-                <button type="button" className="copy" onClick={copy}><span aria-live="polite">{copied ? 'Copied' : 'Copy email'}</span></button>
-              </div>
+              <p>Got a project, a question, or a favorite old MySpace layout? Send me a note and I'll get back to you.</p>
+              {note === 'sent' ? (
+                <p className="sent" role="status">Thanks! Your note is on its way, and I'll get back to you soon.</p>
+              ) : (
+                <form className="nf" onSubmit={send}>
+                  <label><span>Name</span><input name="name" required autoComplete="name" /></label>
+                  <label><span>Email</span><input name="email" type="email" required autoComplete="email" /></label>
+                  <label className="full"><span>Message</span><textarea name="message" required /></label>
+                  <input className="bot" type="checkbox" name="botcheck" tabIndex={-1} aria-hidden="true" />
+                  <div className="go2 full">
+                    <button type="submit" className="send" disabled={note === 'sending'}>{note === 'sending' ? 'Sending...' : 'Say hello'}</button>
+                    {note === 'error' && <p className="err" role="alert">That didn't send. Try again in a minute.</p>}
+                  </div>
+                </form>
+              )}
               <div className="foot">
                 <ul><li><Out href={GITHUB}>GitHub</Out></li><li><Out href={LINKEDIN}>LinkedIn</Out></li></ul>
-                <p className="stamp">Last updated {__BUILD_DATE__}. Same HTML, two stylesheets.</p>
+                <p className="stamp">&copy; 2027 Travis Amaral</p>
               </div>
             </div>
           </section>

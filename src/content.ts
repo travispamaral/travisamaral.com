@@ -14,7 +14,6 @@ import ttBoard from './assets/shots/tt-board.webp';
 import ttHome from './assets/shots/tt-home.webp';
 import ttPhone from './assets/shots/tt-phone.webp';
 
-export const EMAIL = 'travispamaral@gmail.com';
 export const GITHUB = 'https://github.com/travispamaral';
 export const LINKEDIN = 'https://www.linkedin.com/in/travis-amaral-42383222';
 

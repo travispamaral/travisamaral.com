@@ -3,6 +3,8 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [react()],
-  // Feeds the "Last updated" stamp with the date of the build.
+  // Lets the Web3Forms key from the old Next.js site work as is.
+  envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
+  // Feeds the build date with the date of the build.
   define: { __BUILD_DATE__: JSON.stringify(new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' })) },
 });
