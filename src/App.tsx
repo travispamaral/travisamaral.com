@@ -119,7 +119,7 @@ export function App() {
           <div className="strip"><span>Senior Product &amp; UI Engineer · Monterey, CA</span><span>Shipping since the MySpace days</span></div>
 
           <section className="me" aria-label="Portrait">
-            <img className="slot" src={portrait} alt="Travis smiling outdoors in a tan overshirt" style={{ width: '100%', aspectRatio: '4 / 5' }} width={640} height={800} fetchPriority="high" decoding="async" />
+            <img className="slot" src={portrait} alt="Travis smiling outdoors in a tan overshirt" style={{ width: '100%', height: 'auto', aspectRatio: '4 / 5' }} width={640} height={800} fetchPriority="high" decoding="async" />
             <div className="say06 o6">
               <span className="on6"><i />Online Now!</span><span><b>Mood:</b> building</span><span>"CSS &gt; JS"</span>
               <span><b>Last updated:</b><br />{`${month}/${day}/${year}`}</span>
