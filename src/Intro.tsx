@@ -68,30 +68,39 @@ export function Intro({ image, onReveal, onDone }: { image: string; onReveal: ()
       await wait(420 + drop.length * 22 - 140);
       if (stopped) return;
 
-      // Slide the two words together so T and A meet as "TA".
+      // Slide the two words together so T and A meet as "TA", spaced exactly like the header logo.
       const [w1, w2] = [...root.querySelectorAll<HTMLElement>('.iw')];
       const [t, a] = keep;
-      const tr = t.getBoundingClientRect();
-      const ar = a.getBoundingClientRect();
-      // Land "TA" centered on screen.
-      const tuck = tr.width * 0.04;
-      const left = (window.innerWidth - (tr.width + ar.width - tuck)) / 2;
+      const box = (node: Node, from = 0, to?: number) => {
+        const r = document.createRange();
+        r.setStart(node, from);
+        r.setEnd(node, to ?? (node.textContent?.length ?? 0));
+        return r.getBoundingClientRect();
+      };
+      const mark = document.querySelector<HTMLElement>('.hd .mark');
+      const markText = mark?.firstChild ?? null;
+      const wordSize = parseFloat(getComputedStyle(word).fontSize);
+      const markSize = mark ? parseFloat(getComputedStyle(mark).fontSize) : wordSize;
+      const s = markSize / wordSize;
+      const tr = box(t.firstChild!);
+      const ar = box(a.firstChild!);
+      // Where A sits after T in the logo, scaled up to the opener's size.
+      const step = markText ? (box(markText, 1, 2).left - box(markText, 0, 1).left) / s : tr.width;
+      const left = (window.innerWidth - (step + ar.width)) / 2;
       await Promise.all([
         play(w1, [{ transform: 'none' }, { transform: `translateX(${left - tr.left}px)` }], { duration: 650, easing: SWAP }),
-        play(w2, [{ transform: 'none' }, { transform: `translateX(${left + tr.width - tuck - ar.left}px)` }], { duration: 650, easing: SWAP }),
+        play(w2, [{ transform: 'none' }, { transform: `translateX(${left + step - ar.left}px)` }], { duration: 650, easing: SWAP }),
       ]);
       if (stopped) return;
 
-      // Fly TA onto the header logo while the panel wipes up.
-      const mark = document.querySelector<HTMLElement>('.hd .mark');
+      // Fly TA onto the header logo while the panel wipes up, landing on the exact pixel.
       const wr = word.getBoundingClientRect();
-      const midY = tr.top + tr.height / 2;
-      word.style.transformOrigin = `${left - wr.left}px ${midY - wr.top}px`;
+      const tNow = box(t.firstChild!);
+      word.style.transformOrigin = `${tNow.left - wr.left}px ${tNow.top - wr.top}px`;
       let to = 'none';
-      if (mark) {
-        const mr = mark.getBoundingClientRect();
-        const s = parseFloat(getComputedStyle(mark).fontSize) / parseFloat(getComputedStyle(word).fontSize);
-        to = `translate(${mr.left - left}px, ${mr.top + mr.height / 2 - midY}px) scale(${s})`;
+      if (markText) {
+        const mt = box(markText, 0, 1);
+        to = `translate(${mt.left - tNow.left}px, ${mt.top - tNow.top}px) scale(${s})`;
       }
       reveal();
       await Promise.all([
