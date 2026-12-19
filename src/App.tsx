@@ -156,7 +156,7 @@ export function App() {
               <h3 className="o6">About me:</h3>
               <p>I got into this by hacking HTML and CSS into MySpace profiles, and I never really stopped.</p>
               <p>By day I work on the Shop app at Shopify. After hours I ship small apps of my own.</p>
-              <p>Away from the screen it's drums, sawdust and camping with my family.</p>
+              <p>Away from the screen it's drums, camping, and spending time with friends and family.</p>
             </div>
           </section>
 
