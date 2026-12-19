@@ -55,6 +55,8 @@ export function App() {
   const [accent, setAccent] = useState('#1E4D3B');
   const [round, setRound] = useState(false);
   const [run, setRun] = useState(1);
+  // The intro waits for the fonts, so the name is sized before it shows.
+  const [ready, setReady] = useState(false);
   const [wipe, setWipe] = useState(0);
   const [project, setProject] = useState<number | null>(null);
   const [note, setNote] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -86,14 +88,14 @@ export function App() {
   };
 
   return (
-    <div className={`ta ${modern ? 'y26' : 'y06'}`} style={{ '--accent': accent, '--r': round ? '10px' : '0px' } as CSSProperties}>
+    <div className={`ta ${modern ? 'y26' : 'y06'}${ready ? ` in${run % 2 ? 1 : 2}` : ' wait'}`} style={{ '--accent': accent, '--r': round ? '10px' : '0px' } as CSSProperties}>
       <div style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: mocks }} />
 
       <header className="hd">
         <div className="mark">TA<small className="o6">a place for front ends</small></div>
         <div className="tog" role="group" aria-label="Pick a year">
-          <button type="button" aria-pressed={modern} onClick={() => setModern(true)}>2026</button>
-          <button type="button" aria-pressed={!modern} onClick={() => setModern(false)}>2006</button>
+          <button type="button" aria-pressed={modern} onClick={() => setModern(true)}>2027</button>
+          <button type="button" aria-pressed={!modern} onClick={() => setModern(false)}>2007</button>
         </div>
         <nav aria-label="Contact">
           <a href="#note">Email</a><Out href={GITHUB}>GitHub</Out><Out href={LINKEDIN}>LinkedIn</Out>
@@ -102,7 +104,7 @@ export function App() {
 
       <main>
         <div className="cl">
-          <Hero run={run} modern={modern} />
+          <Hero modern={modern} onReady={() => setReady(true)} />
           <div className="strip"><span>Senior Product &amp; UI Engineer · Monterey, CA</span><span>Shipping since the MySpace days</span></div>
 
           <section className="me" aria-label="Portrait">

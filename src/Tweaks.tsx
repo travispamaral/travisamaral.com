@@ -25,8 +25,8 @@ export function Tweaks({ modern, setModern, accent, setAccent, round, setRound, 
           <div>
             <div className="lb">Mode</div>
             <div className="sg">
-              <button type="button" aria-pressed={modern} onClick={() => setModern(true)}>2026 Modern</button>
-              <button type="button" aria-pressed={!modern} onClick={() => setModern(false)}>2006 Tribute</button>
+              <button type="button" aria-pressed={modern} onClick={() => setModern(true)}>2027 Modern</button>
+              <button type="button" aria-pressed={!modern} onClick={() => setModern(false)}>2007 Tribute</button>
             </div>
           </div>
           <div>

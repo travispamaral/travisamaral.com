@@ -28,7 +28,10 @@ a{color:#1E4D3B}a:hover{color:#111111}
 
 /* dial-up style page wipe on every mode switch */
 .wipe{position:fixed;inset:0;z-index:60;background:#FFFFFF;transform:scaleY(0);transform-origin:bottom;pointer-events:none}
-.wipe.w1{animation:wipe1 .85s steps(11,end)}.wipe.w2{animation:wipe2 .85s steps(11,end)}
+.y06 .wipe.w1{animation:wipe1 .85s steps(11,end)}.y06 .wipe.w2{animation:wipe2 .85s steps(11,end)}
+/* 2027 gets a quick smooth fade instead; the intro does the rest */
+.y26 .wipe{transform:none;opacity:0}.y26 .wipe.w1{animation:fade1 .45s ease-out}.y26 .wipe.w2{animation:fade2 .45s ease-out}
+@keyframes fade1{from{opacity:1}}@keyframes fade2{from{opacity:1}}
 @keyframes wipe1{from{transform:scaleY(1)}to{transform:scaleY(0)}}
 @keyframes wipe2{from{transform:scaleY(1)}to{transform:scaleY(0)}}
 
@@ -58,9 +61,24 @@ a{color:#1E4D3B}a:hover{color:#111111}
 .y26 .name .w+.w{margin-left:.2em}
 .y26 .name .l{transition:transform .9s var(--spring)}
 .y26 .name .l:hover{transform:translateY(-9%);transition-duration:.12s}
-.y26 .go1 .l{animation:up1 1.15s var(--spring) backwards}.y26 .go2 .l{animation:up2 1.15s var(--spring) backwards}
-@keyframes up1{from{transform:translateY(115%)}}
-@keyframes up2{from{transform:translateY(115%)}}
+/* Intro: a bar wipes across each word, then the rest of the top of the page settles in.
+   in1 and in2 alternate so the same keyframes can play again. */
+.y26 .name .w{position:relative;display:inline-block}
+.y26 .name .w::after{content:'';position:absolute;left:-.02em;right:-.02em;top:-.1em;bottom:-.1em;background:var(--accent);transform:scaleX(0);pointer-events:none}
+.y26.wait .name .l,.y26.wait .nm~*,.y26.wait main .bio{opacity:0}
+.y26.in1 .name .w::after{animation:bar1 1.05s cubic-bezier(.76,0,.24,1) var(--d) both}
+.y26.in2 .name .w::after{animation:bar2 1.05s cubic-bezier(.76,0,.24,1) var(--d) both}
+.y26.in1 .name .l{animation:ink1 1.05s var(--d) backwards}
+.y26.in2 .name .l{animation:ink2 1.05s var(--d) backwards}
+@keyframes bar1{0%{transform:scaleX(0);transform-origin:0 50%}48%{transform:scaleX(1);transform-origin:0 50%}52%{transform:scaleX(1);transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
+@keyframes bar2{0%{transform:scaleX(0);transform-origin:0 50%}48%{transform:scaleX(1);transform-origin:0 50%}52%{transform:scaleX(1);transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
+@keyframes ink1{0%,49.9%{opacity:0;transform:translateX(-.06em)}50%{opacity:1;transform:translateX(-.06em)}100%{opacity:1;transform:none}}
+@keyframes ink2{0%,49.9%{opacity:0;transform:translateX(-.06em)}50%{opacity:1;transform:translateX(-.06em)}100%{opacity:1;transform:none}}
+.y26.in1 .nm~.strip,.y26.in1 .nm~.me,.y26.in1 .bio{animation:rise1 .9s cubic-bezier(.16,1,.3,1) backwards}
+.y26.in2 .nm~.strip,.y26.in2 .nm~.me,.y26.in2 .bio{animation:rise2 .9s cubic-bezier(.16,1,.3,1) backwards}
+.y26 .nm~.strip{animation-delay:.62s !important}.y26 .nm~.me{animation-delay:.72s !important}.y26 .bio{animation-delay:.82s !important}
+@keyframes rise1{from{opacity:0;transform:translateY(18px)}}
+@keyframes rise2{from{opacity:0;transform:translateY(18px)}}
 .y26 .strip{order:2;border-top:1px solid var(--line);margin-top:28px;padding-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-weight:500}
 .y26 main .me{order:3;grid-column:1/5;margin-top:56px;position:relative}
 .y26 main .bio{order:4;grid-column:5/-1;margin-top:56px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}

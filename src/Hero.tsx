@@ -1,14 +1,30 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, type CSSProperties } from 'react';
 
 const WORDS = ['Travis', 'Amaral'];
 
-/** The oversized name. It measures itself so it always spans its column edge to edge. */
-export function Hero({ run, modern }: { run: number; modern: boolean }) {
+/**
+ * The oversized name. It measures itself so it always spans its column edge to edge,
+ * and says when the fonts are in so the intro can start with the name at its final size.
+ */
+export function Hero({ modern, onReady }: { modern: boolean; onReady: () => void }) {
   const ref = useRef<HTMLHeadingElement>(null);
+  const readyRef = useRef(onReady);
+  readyRef.current = onReady;
 
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el || !modern) return;
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      readyRef.current();
+    };
+    // Never hold the page back for long, even if a font is slow.
+    const late = setTimeout(go, 1200);
+    if (!el || !modern) {
+      document.fonts.ready.then(go);
+      return () => clearTimeout(late);
+    }
     const fit = () => {
       const size = parseFloat(getComputedStyle(el).fontSize);
       const width = el.parentElement!.getBoundingClientRect().width;
@@ -28,9 +44,13 @@ export function Hero({ run, modern }: { run: number; modern: boolean }) {
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el.parentElement!);
-    document.fonts.ready.then(fit);
+    document.fonts.ready.then(() => {
+      fit();
+      requestAnimationFrame(go);
+    });
     document.fonts.addEventListener('loadingdone', fit);
     return () => {
+      clearTimeout(late);
       ro.disconnect();
       document.fonts.removeEventListener('loadingdone', fit);
     };
@@ -38,12 +58,11 @@ export function Hero({ run, modern }: { run: number; modern: boolean }) {
 
   return (
     <div className="nm">
-      {/* Alternating go1 and go2 restarts the letter animation. */}
-      <h1 ref={ref} className={`name go${run % 2 ? 1 : 2}`} aria-label="Travis Amaral">
+      <h1 ref={ref} className="name" aria-label="Travis Amaral">
         {WORDS.map((word, w) => (
-          <span key={word} className="w" aria-hidden="true">
+          <span key={word} className="w" aria-hidden="true" style={{ '--d': `${w * 140}ms` } as CSSProperties}>
             {[...word].map((letter, i) => (
-              <span key={i} className="l" style={{ animationDelay: `${(w * 6 + i) * 45}ms` }}>
+              <span key={i} className="l" style={{ '--i': i } as CSSProperties}>
                 {letter}
               </span>
             ))}
