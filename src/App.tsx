@@ -4,7 +4,7 @@ import camping from './assets/photos/camping.webp';
 import desk from './assets/photos/desk.webp';
 import family from './assets/photos/family.webp';
 import portrait from './assets/photos/portrait.webp';
-import trailer from './assets/photos/trailer.webp';
+import coffee from './assets/photos/coffee.webp';
 import { BUILDS, GITHUB, LINKEDIN } from './content';
 import { Hero } from './Hero';
 import { OnRotation } from './OnRotation';
@@ -45,9 +45,9 @@ const JOBS: { years: string; from: number; to?: number; company: ReactNode; role
 
 const PHOTOS = [
   { src: desk, alt: "Travis's desk, with a big monitor, a small keyboard and a colorful desk mat", caption: 'The desk', pos: '50% 55%' },
-  { src: trailer, alt: 'A white pickup towing a travel trailer down a neighborhood street', caption: 'The trailer', pos: '78% 55%' },
+  { src: coffee, alt: 'A takeaway coffee cup held up on a sunny street in Copenhagen', caption: 'Travel', pos: '50% 60%' },
   { src: camping, alt: 'The trailer parked at a campsite under tall redwoods', caption: 'Camping', pos: '40% 50%' },
-  { src: family, alt: 'Travis and his wife smiling on a front porch', caption: 'The family', pos: '50% 32%' },
+  { src: family, alt: 'Travis, his wife and their two daughters on a tree-lined dirt path', caption: 'The family', pos: '50% 78%' },
 ];
 
 export function App() {
@@ -107,7 +107,7 @@ export function App() {
 
           <section className="me" aria-label="Portrait">
             <img className="slot" src={portrait} alt="Travis smiling in a blue t-shirt" style={{ width: '100%', aspectRatio: '4 / 5' }} />
-            <span className="stk y o26">Writing CSS since the 2000s</span>
+            <span className="stk y o26">Building websites for almost 2 decades</span>
             <div className="say06 o6">
               <span className="on6"><i />Online Now!</span><span><b>Mood:</b> building</span><span>"CSS &gt; JS"</span>
               <span><b>Last updated:</b><br />{`${month}/${day}/${year}`}</span>
