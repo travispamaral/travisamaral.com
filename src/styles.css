@@ -250,7 +250,7 @@ html:has(dialog[open]){overflow:hidden}
 .y06 .log li+li{border-top:1px dotted #6699CC}
 .y06 .log .co{font-weight:bold;order:-1}.y06 .log .yr{font-size:11px;color:#444444}.y06 .log .ro{grid-column:1/-1}.y06 .log .bar{display:none}
 .y06 .strip4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
-.y06 .strip4 .slot{aspect-ratio:4/3 !important;height:auto !important;border:1px solid #999999}
+.y06 .strip4 .slot{aspect-ratio:1/1 !important;height:auto !important;border:1px solid #999999}
 .y06 .strip4 .cap{text-align:center;margin-top:5px;font-size:11px}
 .y06 .note .in{padding:10px 12px}
 .y06 .nf{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-top:10px}
@@ -288,7 +288,7 @@ html:has(dialog[open]){overflow:hidden}
   .y26 .spec>div{grid-template-columns:1fr;gap:2px;padding:14px 0}
   .y26 .log li{grid-template-columns:1fr auto;gap:2px 16px}.y26 .log .co{order:-1}.y26 .log .ro{grid-column:1/-1}.y26 .log .bar{display:none}
   .nf{grid-template-columns:1fr !important}
-  .y26 .strip4{grid-template-columns:1fr 1fr;gap:20px 16px}.y26 .strip4 .slot{height:200px !important}
+  .y26 .strip4{grid-template-columns:1fr 1fr;gap:20px 16px}.y26 .strip4 .slot{height:auto !important;aspect-ratio:1/1}
   .dlg .bod{grid-template-columns:1fr}.dlg .pv{height:clamp(200px,34vh,340px)}.dlg.sh .pv{height:auto}.ta .dlg.sh{width:calc(100vw - 24px)}.dlg.sh .bod{grid-template-columns:minmax(0,1fr)}
   .y06 main{grid-template-columns:minmax(0,1fr);padding:18px 12px}
   .y06 .me{grid-template-columns:150px 1fr}.y06 .me .slot{width:150px !important}
