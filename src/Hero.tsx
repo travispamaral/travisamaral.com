@@ -62,7 +62,7 @@ export function Hero({ modern, onReady }: { modern: boolean; onReady: () => void
         {WORDS.map((word, w) => (
           <span key={word} className="w" aria-hidden="true" style={{ '--d': `${w * 140}ms` } as CSSProperties}>
             {[...word].map((letter, i) => (
-              <span key={i} className="l" style={{ '--i': i } as CSSProperties}>
+              <span key={i} className="l" style={{ '--n': w * 6 + i } as CSSProperties}>
                 {letter}
               </span>
             ))}

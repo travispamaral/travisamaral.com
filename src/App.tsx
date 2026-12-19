@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type FormEvent } from 'react';
 import mocks from './assets/mocks.svg?raw';
 import camping from './assets/photos/camping.webp';
 import desk from './assets/photos/desk.webp';
@@ -7,6 +7,7 @@ import portrait from './assets/photos/portrait.webp';
 import coffee from './assets/photos/coffee.webp';
 import { BUILDS, GITHUB, LINKEDIN } from './content';
 import { Hero } from './Hero';
+import { Intro } from './Intro';
 import { OnRotation } from './OnRotation';
 import { ProjectDialog } from './ProjectDialog';
 import { Tweaks } from './Tweaks';
@@ -57,6 +58,16 @@ export function App() {
   const [run, setRun] = useState(1);
   // The intro waits for the fonts, so the name is sized before it shows.
   const [ready, setReady] = useState(false);
+  const [fonted, setFonted] = useState(false);
+  // The opener plays once, on a fresh load of the 2027 look, unless motion is turned down.
+  const [intro, setIntro] = useState(
+    () => typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const introRef = useRef(intro);
+  introRef.current = intro;
+  useEffect(() => {
+    if (fonted && !introRef.current) setReady(true);
+  }, [fonted]);
   const [wipe, setWipe] = useState(0);
   const [project, setProject] = useState<number | null>(null);
   const [note, setNote] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
@@ -88,7 +99,7 @@ export function App() {
   };
 
   return (
-    <div className={`ta ${modern ? 'y26' : 'y06'}${ready ? ` in${run % 2 ? 1 : 2}` : ' wait'}`} style={{ '--accent': accent, '--r': round ? '10px' : '0px' } as CSSProperties}>
+    <div className={`ta ${modern ? 'y26' : 'y06'}${ready ? ` in${run % 2 ? 1 : 2}` : ' wait'}${intro ? ' opening' : ''}`} style={{ '--accent': accent, '--r': round ? '10px' : '0px' } as CSSProperties}>
       <div style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }} aria-hidden="true" dangerouslySetInnerHTML={{ __html: mocks }} />
 
       <header className="hd">
@@ -104,11 +115,11 @@ export function App() {
 
       <main>
         <div className="cl">
-          <Hero modern={modern} onReady={() => setReady(true)} />
+          <Hero modern={modern} onReady={() => setFonted(true)} />
           <div className="strip"><span>Senior Product &amp; UI Engineer · Monterey, CA</span><span>Shipping since the MySpace days</span></div>
 
           <section className="me" aria-label="Portrait">
-            <img className="slot" src={portrait} alt="Travis smiling outdoors in a tan overshirt" style={{ width: '100%', aspectRatio: '4 / 5' }} />
+            <img className="slot" src={portrait} alt="Travis smiling outdoors in a tan overshirt" style={{ width: '100%', aspectRatio: '4 / 5' }} width={640} height={800} fetchPriority="high" decoding="async" />
             <div className="say06 o6">
               <span className="on6"><i />Online Now!</span><span><b>Mood:</b> building</span><span>"CSS &gt; JS"</span>
               <span><b>Last updated:</b><br />{`${month}/${day}/${year}`}</span>
@@ -218,6 +229,7 @@ export function App() {
 
       <ProjectDialog index={project} onChange={setProject} />
       {showTweaks && <Tweaks {...{ modern, setModern, accent, setAccent, round, setRound, replay }} />}
+      {intro && modern && <Intro image={portrait} onReveal={() => setReady(true)} onDone={() => setIntro(false)} />}
       <div className={`wipe${wipe ? ` w${wipe % 2 ? 1 : 2}` : ''}`} aria-hidden="true" />
     </div>
   );
